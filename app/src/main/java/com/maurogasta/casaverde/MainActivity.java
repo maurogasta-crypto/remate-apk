@@ -80,7 +80,8 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        if (b != null) web.restoreState(b); else web.loadUrl(destino(getIntent()));
+        if (b != null) web.restoreState(b);
+        Entrada.abrir(this, web, destino(getIntent()), b != null);   // con la sesión que registró Timón, si hay
         pedirPermisoAvisos();
     }
 
@@ -90,7 +91,7 @@ public class MainActivity extends Activity {
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
         setIntent(i);
-        web.loadUrl(destino(i));
+        Entrada.abrir(this, web, destino(i), false);
     }
 
     private void pedirPermisoAvisos() {
